@@ -83,13 +83,6 @@ void commBegin() {
   esp_wifi_set_mode(WIFI_MODE_STA);
   esp_wifi_start();
 
-  // ============================================================
-  // FIX ESP-NOW PUTUS-PUTUS:
-  // 1. Matikan WiFi Power Save (modem sleep) — penyebab utama
-  //    radio mati sesaat dan paket hilang secara berkala
-  // 2. Naikkan daya pancar ke maksimum (19.5 dBm / param 78)
-  // 3. Kunci kanal WiFi agar sinkron dengan drone
-  // ============================================================
   esp_wifi_set_ps(WIFI_PS_NONE);
   esp_wifi_set_channel(WIFI_CHANNEL, WIFI_SECOND_CHAN_NONE);
   esp_wifi_set_max_tx_power(78);  // 78 = 19.5 dBm (max untuk ESP32-C3)
